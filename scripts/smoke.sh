@@ -1,5 +1,4 @@
-#!/usr/bin/env bash
-# Дымовой тест: создать ссылку → найти в БД → проверить редирект → удалить.
+
 set -euo pipefail
 
 BASE="${BASE:-http://localhost:9091}"
@@ -12,7 +11,6 @@ sql() {
     'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tA -c "$1"' _ "$1"
 }
 
-# JSON собираем printf-ом: скобки и запятые остаются внутри одной строки
 body() { # url [alias]
   if [ -n "${2:-}" ]; then
     printf '{"url":"%s","alias":"%s"}' "$1" "$2"
@@ -28,7 +26,7 @@ post_code() { # тело запроса → HTTP-код
 
 get_code() { curl -s -o /dev/null -w '%{http_code}' "$1"; }
 
-expect() { # название, получено, ожидалось
+expect() {
   if [ "$#" -ne 3 ]; then
     echo "  FAIL  $1: ошибка скрипта, передано $# аргументов вместо 3"
     FAILED=1
