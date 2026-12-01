@@ -1,0 +1,7 @@
+CREATE TABLE link (
+    id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    code TEXT NOT NULL
+    target TEXT NOT NULL
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    expired_at TIMESTAMPTZ 
+);
